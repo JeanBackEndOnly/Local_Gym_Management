@@ -14,10 +14,12 @@ return new class extends Migration
         Schema::create('membership', function (Blueprint $table) {
             $table->id();
             $table->string('fname');
-            $table->string('mname');
             $table->string('lname');
-            $table->string('suffix')->null();
-            $table->string('suffix');
+            $table->string('address');
+            $table->string('email')->unique();
+            $table->string('contact')->unique();
+            $table->string('image');
+            $table->enum('status', ['Active', 'Expired']);
             $table->timestamps();
         });
     }
