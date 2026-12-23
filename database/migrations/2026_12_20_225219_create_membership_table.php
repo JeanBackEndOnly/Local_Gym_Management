@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('membership', function (Blueprint $table) {
@@ -19,14 +16,12 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('contact')->unique();
             $table->string('image');
-            $table->enum('status', ['Active', 'Expired']);
+            $table->string('qr_token', 64)->unique();
+            $table->enum('status', ['Active', 'Expired', 'Archived'])->default('Active');
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('membership');

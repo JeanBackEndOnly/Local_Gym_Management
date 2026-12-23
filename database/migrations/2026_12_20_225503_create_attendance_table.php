@@ -6,20 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('attendance', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('walk_in_id')->nullable()->constrained('walk_in')->restrictOnDelete();
+            $table->foreignId('member_id')->nullable()->constrained('membership')->restrictOnDelete();
+            $table->dateTime('time_in');
+            $table->dateTime('time_out')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('attendance');
